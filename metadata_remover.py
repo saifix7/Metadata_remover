@@ -2,11 +2,19 @@ import telebot
 from PIL import Image
 import os
 import io
+from dotenv import load_dotenv
 
 # ═══════════════════════════════════════════════════════════
-# ⭐ YAHAN APNA TELEGRAM BOT TOKEN DAALO (BotFather se)
+# Token .env file se load hoga
 # ═══════════════════════════════════════════════════════════
-BOT_TOKEN = "PASTE_YOUR_TOKEN_HERE"
+load_dotenv()
+
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
+if not BOT_TOKEN:
+    print("❌ Error: BOT_TOKEN .env file mein nahi mila!")
+    print("   .env file banao aur usme BOT_TOKEN=your_token likho")
+    exit(1)
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
